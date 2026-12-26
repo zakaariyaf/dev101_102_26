@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3. Pagination, badges et alertes – Cours Bootstrap 5</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="assets/cours.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="cours-header">
+  <div class="container">
+    <div class="chapitre"><a class="text-white" href="index.html">Sommaire</a> · Leçon 3 / 5</div>
+    <h1>3. Pagination, badges et alertes</h1>
+    <p class="lead mb-0">Alertes, pagination, fil d'Ariane (breadcrumb) et badges.</p>
+  </div>
+</header>
+
+<main class="container my-4">
+
+  <!-- ========== ALERTES ========== -->
+  <section class="lecon">
+    <h2>Les alertes</h2>
+    <p>Les alertes affichent un message de retour à l'utilisateur. On utilise la classe <code class="cls">.alert</code> suivie d'une classe contextuelle :</p>
+    <p>
+      <code class="cls">.alert-primary</code> <code class="cls">.alert-secondary</code> <code class="cls">.alert-success</code>
+      <code class="cls">.alert-danger</code> <code class="cls">.alert-warning</code> <code class="cls">.alert-info</code>
+      <code class="cls">.alert-light</code> <code class="cls">.alert-dark</code>
+    </p>
+    <div class="exemple" data-titre="alertes contextuelles">
+      <div class="demo">
+        <div class="alert alert-success"><strong>Succès !</strong> Indique une action réussie ou positive.</div>
+        <div class="alert alert-info"><strong>Info !</strong> Indique un changement ou une action informative.</div>
+        <div class="alert alert-warning"><strong>Avertissement !</strong> Indique un avertissement qui nécessite votre attention.</div>
+        <div class="alert alert-danger"><strong>Danger !</strong> Indique une action dangereuse ou une erreur.</div>
+      </div>
+    </div>
+
+    <h3>Les liens d'alertes</h3>
+    <p>La classe <code class="cls">.alert-link</code> ajoutée aux liens à l'intérieur d'une alerte leur donne une <strong>couleur assortie</strong> (et les met en gras).</p>
+    <div class="exemple" data-titre="liens d'alertes">
+      <div class="demo">
+        <div class="alert alert-success"><strong>Succès !</strong> Vous devriez <a href="#" class="alert-link">lire ce message</a>.</div>
+        <div class="alert alert-warning"><strong>Avertissement !</strong> Vous devriez <a href="#" class="alert-link">lire ce message</a>.</div>
+      </div>
+    </div>
+
+    <h3>Fermeture d'alertes</h3>
+    <p>Pour qu'une alerte puisse être fermée :</p>
+    <ul>
+      <li>ajoutez <code class="cls">.alert-dismissible</code> au conteneur de l'alerte ;</li>
+      <li>ajoutez un bouton <code>&lt;button type="button" class="btn-close" data-bs-dismiss="alert"&gt;</code>.</li>
+    </ul>
+    <h3>Alertes animées</h3>
+    <p>Les classes <code class="cls">.fade</code> et <code class="cls">.show</code> ajoutent un effet de fondu lors de la fermeture.</p>
+    <div class="exemple" data-titre="alerte refermable et animée (cliquez sur ×)">
+      <div class="demo">
+        <div class="alert alert-success alert-dismissible fade show">
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          <strong>Succès !</strong> Cette boîte d'alerte peut être fermée avec un fondu.
+        </div>
+      </div>
+    </div>
+    <div class="astuce">Rechargez la page (F5) pour faire réapparaître l'alerte fermée.</div>
+  </section>
+
+  <!-- ========== PAGINATION ========== -->
+  <section class="lecon">
+    <h2>La pagination</h2>
+    <p>La pagination permet de structurer le contenu en plusieurs pages (résultats d'une recherche, liste d'articles…).</p>
+    <ul>
+      <li><code class="cls">.pagination</code> sur l'élément <code>&lt;ul&gt;</code> ;</li>
+      <li><code class="cls">.page-item</code> sur chaque <code>&lt;li&gt;</code> ;</li>
+      <li><code class="cls">.page-link</code> sur chaque lien <code>&lt;a&gt;</code>.</li>
+    </ul>
+    <div class="exemple" data-titre="pagination de base">
+      <div class="demo">
+        <ul class="pagination">
+          <li class="page-item"><a class="page-link" href="#">Précédent</a></li>
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>État actif et désactivé</h3>
+    <p><code class="cls">.active</code> sur le <code>&lt;li&gt;</code> « surligne » la page en cours. <code class="cls">.disabled</code> rend un lien non cliquable (par exemple « Précédent » quand on est à la page 1).</p>
+    <div class="exemple" data-titre="page 2 active">
+      <div class="demo">
+        <ul class="pagination">
+          <li class="page-item"><a class="page-link" href="#">Précédent</a></li>
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item active"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item disabled"><a class="page-link" href="#">Suivant</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Dimensionnement</h3>
+    <p><code class="cls">.pagination-lg</code> pour de grands blocs, <code class="cls">.pagination-sm</code> pour de petits blocs.</p>
+    <div class="exemple" data-titre="grande et petite pagination">
+      <div class="demo">
+        <ul class="pagination pagination-lg">
+          <li class="page-item"><a class="page-link" href="#">Précédent</a></li>
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+        </ul>
+        <ul class="pagination pagination-sm">
+          <li class="page-item"><a class="page-link" href="#">Précédent</a></li>
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Alignement</h3>
+    <p>La pagination étant un conteneur Flexbox, on l'aligne avec <code class="cls">.justify-content-center</code> (centre) ou <code class="cls">.justify-content-end</code> (droite). Par défaut, elle est à gauche.</p>
+    <div class="exemple" data-titre="alignements">
+      <div class="demo">
+        <!-- Par défaut (à gauche) -->
+        <ul class="pagination">
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+        </ul>
+        <!-- Centrée -->
+        <ul class="pagination justify-content-center">
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+        </ul>
+        <!-- À droite -->
+        <ul class="pagination justify-content-end">
+          <li class="page-item"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="astuce">Pour l'accessibilité, on place souvent la pagination dans un <code>&lt;nav aria-label="Pagination"&gt;</code>. On peut aussi utiliser <code>&amp;laquo;</code> (« ) et <code>&amp;raquo;</code> (») à la place de « Précédent » / « Suivant ».</div>
+  </section>
+
+  <!-- ========== BREADCRUMB ========== -->
+  <section class="lecon">
+    <h2>Le fil d'Ariane (breadcrumb)</h2>
+    <p>Une autre forme de navigation : il indique l'<strong>emplacement de la page actuelle</strong> dans la hiérarchie du site.
+       On utilise <code class="cls">.breadcrumb</code> sur la liste et <code class="cls">.breadcrumb-item</code> sur chaque élément. Le dernier élément (page actuelle) reçoit <code class="cls">.active</code> et n'est pas un lien.</p>
+    <div class="exemple" data-titre="fil d'Ariane">
+      <div class="demo">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Photos</a></li>
+            <li class="breadcrumb-item"><a href="#">Été 2017</a></li>
+            <li class="breadcrumb-item"><a href="#">Italie</a></li>
+            <li class="breadcrumb-item active">Rome</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <div class="astuce">Les séparateurs « / » sont ajoutés automatiquement par Bootstrap : ne les écrivez pas !</div>
+  </section>
+
+  <!-- ========== BADGES ========== -->
+  <section class="lecon">
+    <h2>Les badges</h2>
+    <p>La classe <code class="cls">.badge</code>, combinée avec une couleur de fond contextuelle (<code class="cls">.bg-secondary</code>, <code class="cls">.bg-primary</code>…), crée des petites étiquettes rectangulaires sur des éléments <code>&lt;span&gt;</code>. Les badges <strong>s'adaptent à la taille de l'élément parent</strong>.</p>
+    <div class="exemple" data-titre="badges dans des titres">
+      <div class="demo">
+        <h1>Exemple <span class="badge bg-secondary">Nouveau</span></h1>
+        <h4>Exemple <span class="badge bg-secondary">Nouveau</span></h4>
+        <h6>Exemple <span class="badge bg-secondary">Nouveau</span></h6>
+      </div>
+    </div>
+
+    <h3>Badges contextuels</h3>
+    <div class="exemple" data-titre="badges de couleur">
+      <div class="demo">
+        <span class="badge bg-primary">Primaire</span>
+        <span class="badge bg-secondary">Secondaire</span>
+        <span class="badge bg-success">Succès</span>
+        <span class="badge bg-danger">Danger</span>
+        <span class="badge bg-warning text-dark">Avertissement</span>
+        <span class="badge bg-info text-dark">Info</span>
+        <span class="badge bg-light text-dark">Léger</span>
+        <span class="badge bg-dark">Sombre</span>
+      </div>
+    </div>
+    <div class="attention">En Bootstrap 4 on écrivait <code>badge-primary</code> ; en Bootstrap 5 c'est <code>bg-primary</code>. Sur les fonds clairs (<code>warning</code>, <code>info</code>, <code>light</code>), ajoutez <code>text-dark</code> pour la lisibilité.</div>
+
+    <h3>Badges en forme de pilule et compteurs</h3>
+    <p><code class="cls">.rounded-pill</code> arrondit le badge. Un badge placé dans un bouton sert souvent de <strong>compteur</strong>.</p>
+    <div class="exemple" data-titre="pilules et compteur">
+      <div class="demo">
+        <span class="badge rounded-pill bg-primary">Pilule</span>
+        <span class="badge rounded-pill bg-danger">Urgent</span>
+        <button type="button" class="btn btn-primary ms-3">
+          Messages <span class="badge bg-light text-dark">4</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXERCICES ===================== -->
+  <section class="exercices" id="exercices">
+    <h2>✍️ Exercices – Partie 3 <span class="duree">30 min</span></h2>
+    <p>Ouvrez le fichier <code>exercices/partie3-pagination-badges-alertes.html</code>. Il contient une page « Liste des formations » à compléter.</p>
+
+    <div class="exo">
+      <h3>Exercice 3.1 – Fil d'Ariane <span class="duree">4 min</span></h3>
+      <p>En haut de la page, ajoutez le fil d'Ariane : <em>Accueil</em> / <em>Formations</em> / <em>Développement Web</em> (page actuelle).</p>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 3.2 – Messages d'alerte <span class="duree">8 min</span></h3>
+      <ol>
+        <li>Une alerte <strong>verte</strong> : « <strong>Bravo !</strong> Votre inscription a bien été enregistrée. » – elle doit pouvoir être <strong>fermée avec un fondu</strong>.</li>
+        <li>Une alerte <strong>jaune</strong> : « <strong>Attention !</strong> Les inscriptions ferment le 30 juin. <u>Voir le calendrier</u> » où « Voir le calendrier » est un <strong>lien d'alerte</strong>.</li>
+        <li>Une alerte <strong>rouge</strong> : « <strong>Erreur !</strong> Le paiement a échoué. »</li>
+      </ol>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 3.3 – Badges <span class="duree">8 min</span></h3>
+      <ol>
+        <li>Dans le titre <code>&lt;h2&gt;Nos formations&lt;/h2&gt;</code>, ajoutez un badge vert <em>« 2026 »</em>.</li>
+        <li>Dans le tableau, ajoutez dans la colonne <em>Niveau</em> un badge <strong>pilule</strong> : <em>Débutant</em> (vert), <em>Intermédiaire</em> (jaune, texte foncé), <em>Avancé</em> (rouge).</li>
+        <li>Dans le bouton « Panier », ajoutez un badge compteur blanc affichant <em>3</em>.</li>
+      </ol>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 3.4 – Pagination <span class="duree">10 min</span></h3>
+      <ol>
+        <li>Sous le tableau, ajoutez une pagination <strong>centrée</strong> : « Précédent », 1, 2, 3, 4, 5, « Suivant ».</li>
+        <li>La page <strong>3</strong> est la page active.</li>
+        <li>Ajoutez une deuxième pagination <strong>petite</strong>, <strong>alignée à droite</strong>, avec « &laquo; », 1, 2, 3, « &raquo; » : la page 1 est active et « &laquo; » est <strong>désactivé</strong>.</li>
+        <li><em>Bonus :</em> une troisième pagination <strong>grande</strong> à 3 pages.</li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="nav-cours d-flex justify-content-between">
+    <a class="btn btn-outline-secondary" href="02-menus-deroulants.html">← Leçon 2</a>
+    <a class="btn btn-success" href="04-barres-progression.html">Leçon 4 : Barres de progression →</a>
+  </nav>
+</main>
+
+<footer class="cours-footer text-center">Cours Bootstrap 5 – Composants · Chapitre 3</footer>
+<script src="bootstrap.bundle.min.js"></script>
+<script src="assets/cours.js"></script>
+</body>
+</html>

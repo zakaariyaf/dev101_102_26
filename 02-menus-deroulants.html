@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2. Menus déroulants – Cours Bootstrap 5</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="assets/cours.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="cours-header">
+  <div class="container">
+    <div class="chapitre"><a class="text-white" href="index.html">Sommaire</a> · Leçon 2 / 5</div>
+    <h1>2. Les menus déroulants (dropdowns)</h1>
+    <p class="lead mb-0">Afficher une liste de liens au clic sur un bouton.</p>
+  </div>
+</header>
+
+<main class="container my-4">
+
+  <section class="lecon">
+    <h2>Principe</h2>
+    <p>Un menu déroulant est composé de trois éléments :</p>
+    <ol>
+      <li>un <strong>conteneur</strong> avec la classe <code class="cls">.dropdown</code> (ou <code class="cls">.btn-group</code>) ;</li>
+      <li>un <strong>bouton déclencheur</strong> avec la classe <code class="cls">.dropdown-toggle</code> et l'attribut <code>data-bs-toggle="dropdown"</code> ;</li>
+      <li>une <strong>liste</strong> <code>&lt;ul class="dropdown-menu"&gt;</code> dont chaque lien porte la classe <code class="cls">.dropdown-item</code>.</li>
+    </ol>
+    <div class="attention">Les menus déroulants ont besoin du fichier <code>bootstrap.bundle.min.js</code> (il contient Popper, qui calcule la position du menu). Sans lui, le clic ne fait rien !</div>
+  </section>
+
+  <section class="lecon">
+    <h2>Menu déroulant avec bouton simple</h2>
+    <div class="exemple" data-titre="menu déroulant simple (cliquez sur le bouton)">
+      <div class="demo">
+        <div class="dropdown">
+          <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            Menu déroulant
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Lien 1</a></li>
+            <li><a class="dropdown-item" href="#">Lien 2</a></li>
+            <li><a class="dropdown-item" href="#">Lien 3</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Lien 4</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="astuce">
+      <strong>Bootstrap 3 → Bootstrap 5 :</strong> l'ancien <code>&lt;span class="caret"&gt;</code> n'existe plus (la flèche est ajoutée automatiquement par <code>.dropdown-toggle</code>),
+      <code>&lt;li role="separator" class="divider"&gt;</code> devient <code>&lt;li&gt;&lt;hr class="dropdown-divider"&gt;&lt;/li&gt;</code>,
+      et <code>data-toggle</code> devient <code>data-bs-toggle</code>.
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Menu déroulant avec bouton divisé (split)</h2>
+    <p>Le bouton est séparé en deux : la partie gauche est un bouton normal (action principale), la partie droite (flèche) ouvre le menu.
+       On les regroupe dans un <code class="cls">.btn-group</code> et on ajoute <code class="cls">.dropdown-toggle-split</code> au second bouton.</p>
+    <div class="exemple" data-titre="bouton divisé">
+      <div class="demo">
+        <div class="btn-group">
+          <button type="button" class="btn btn-success">Menu déroulant</button>
+          <button type="button" class="btn btn-success dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="visually-hidden">Afficher le menu</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Lien 1</a></li>
+            <li><a class="dropdown-item" href="#">Lien 2</a></li>
+            <li><a class="dropdown-item" href="#">Lien 3</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Lien 4</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="astuce"><code>.visually-hidden</code> (anciennement <code>sr-only</code>) cache le texte à l'écran mais le laisse lisible par les lecteurs d'écran (accessibilité).</div>
+  </section>
+
+  <section class="lecon">
+    <h2>En-têtes, éléments actifs et désactivés</h2>
+    <ul>
+      <li><code class="cls">.dropdown-header</code> : titre de section dans le menu (non cliquable) ;</li>
+      <li><code class="cls">.active</code> sur un <code>.dropdown-item</code> : élément sélectionné ;</li>
+      <li><code class="cls">.disabled</code> : élément désactivé ;</li>
+      <li><code class="cls">.dropdown-item-text</code> : simple texte non cliquable.</li>
+    </ul>
+    <div class="exemple" data-titre="en-têtes et états">
+      <div class="demo">
+        <div class="dropdown">
+          <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            Catégories
+          </button>
+          <ul class="dropdown-menu">
+            <li><h6 class="dropdown-header">Front-end</h6></li>
+            <li><a class="dropdown-item active" href="#">HTML / CSS</a></li>
+            <li><a class="dropdown-item" href="#">JavaScript</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><h6 class="dropdown-header">Back-end</h6></li>
+            <li><a class="dropdown-item" href="#">PHP</a></li>
+            <li><a class="dropdown-item disabled" href="#">Python (bientôt)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Direction et alignement du menu</h2>
+    <p>On remplace la classe <code>.dropdown</code> du conteneur par :</p>
+    <ul>
+      <li><code class="cls">.dropup</code> : le menu s'ouvre vers le <strong>haut</strong> ;</li>
+      <li><code class="cls">.dropend</code> : vers la <strong>droite</strong> ;</li>
+      <li><code class="cls">.dropstart</code> : vers la <strong>gauche</strong>.</li>
+    </ul>
+    <p>Pour aligner le menu sur le bord droit du bouton : <code class="cls">.dropdown-menu-end</code> sur le <code>&lt;ul&gt;</code>. Pour un menu sombre : <code class="cls">.dropdown-menu-dark</code>.</p>
+    <div class="exemple" data-titre="dropup, dropend et menu sombre">
+      <div class="demo">
+        <div class="d-flex flex-wrap gap-2">
+          <div class="dropup">
+            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Dropup</button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Lien 1</a></li>
+              <li><a class="dropdown-item" href="#">Lien 2</a></li>
+            </ul>
+          </div>
+          <div class="dropend">
+            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">Dropend</button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Lien 1</a></li>
+              <li><a class="dropdown-item" href="#">Lien 2</a></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">Menu sombre</button>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#">Lien 1</a></li>
+              <li><a class="dropdown-item" href="#">Lien 2</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Menu déroulant dans une barre de navigation</h2>
+    <p>Dans une navbar, le <code>&lt;li&gt;</code> reçoit les classes <code class="cls">nav-item dropdown</code> et le déclencheur est un <strong>lien</strong> <code>&lt;a class="nav-link dropdown-toggle"&gt;</code>.</p>
+    <div class="exemple" data-titre="dropdown dans une navbar">
+      <div class="demo">
+        <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="#">Logo</a>
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link active" href="#">Accueil</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Produits</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Ordinateurs</a></li>
+                  <li><a class="dropdown-item" href="#">Téléphones</a></li>
+                  <li><a class="dropdown-item" href="#">Accessoires</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXERCICES ===================== -->
+  <section class="exercices" id="exercices">
+    <h2>✍️ Exercices – Partie 2 <span class="duree">20 min</span></h2>
+    <p>Ouvrez le fichier <code>exercices/partie2-dropdown.html</code>.</p>
+
+    <div class="exo">
+      <h3>Exercice 2.1 – Choix de la langue <span class="duree">5 min</span></h3>
+      <p>Créez un menu déroulant avec un bouton <strong>bleu en contour</strong> (<code>btn-outline-primary</code>) intitulé <em>« Langue »</em> contenant : <em>Français</em> (actif), <em>English</em>, <em>العربية</em>, un séparateur, puis <em>Español</em> désactivé.</p>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 2.2 – Bouton divisé « Enregistrer » <span class="duree">5 min</span></h3>
+      <p>Créez un <strong>bouton divisé vert</strong> : la partie principale affiche <em>« Enregistrer »</em>, la flèche ouvre : <em>Enregistrer sous…</em>, <em>Exporter en PDF</em>, séparateur, <em>Supprimer</em> (en rouge : classe <code>text-danger</code>).</p>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 2.3 – Menu avec sections <span class="duree">5 min</span></h3>
+      <p>Créez un menu <strong>sombre</strong> (bouton <code>btn-dark</code> + <code>dropdown-menu-dark</code>) intitulé <em>« Formations »</em>, qui s'ouvre <strong>vers la droite</strong>, avec deux en-têtes :</p>
+      <ul>
+        <li><strong>Développement</strong> : Développement Web, Développement Mobile</li>
+        <li><strong>Infrastructure</strong> : Réseaux, Cybersécurité</li>
+      </ul>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 2.4 – Dropdown dans la navbar <span class="duree">5 min</span></h3>
+      <p>Une navbar <code>bg-primary</code> est fournie avec les liens <em>Accueil</em> et <em>Contact</em>. Ajoutez, <strong>tout à droite de la navbar</strong>, une seconde liste <code>navbar-nav</code> contenant un lien déroulant <em>« Mon compte »</em> : <em>Profil</em>, <em>Paramètres</em>, séparateur, <em>Déconnexion</em>.
+        Le menu doit s'aligner sur le bord droit (<code>ms-auto</code> sur la liste + <code>dropdown-menu-end</code> sur le menu).</p>
+    </div>
+  </section>
+
+  <nav class="nav-cours d-flex justify-content-between">
+    <a class="btn btn-outline-secondary" href="01-barres-navigation.html">← Leçon 1</a>
+    <a class="btn btn-success" href="03-pagination-badges-alertes.html">Leçon 3 : Pagination, badges et alertes →</a>
+  </nav>
+</main>
+
+<footer class="cours-footer text-center">Cours Bootstrap 5 – Composants · Chapitre 3</footer>
+<script src="bootstrap.bundle.min.js"></script>
+<script src="assets/cours.js"></script>
+</body>
+</html>

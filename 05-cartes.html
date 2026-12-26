@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5. Cartes – Cours Bootstrap 5</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="assets/cours.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="cours-header">
+  <div class="container">
+    <div class="chapitre"><a class="text-white" href="index.html">Sommaire</a> · Leçon 5 / 5</div>
+    <h1>5. Les cartes (cards)</h1>
+    <p class="lead mb-0">Le composant le plus polyvalent de Bootstrap 5.</p>
+  </div>
+</header>
+
+<main class="container my-4">
+
+  <section class="lecon">
+    <h2>Carte de base</h2>
+    <p>Une carte est une <strong>boîte bordée</strong> avec un peu de marge intérieure autour de son contenu. Elle comprend des options pour les en-têtes, les pieds de page, le contenu, les couleurs, les images…</p>
+    <p>Une carte de base est créée avec la classe <code class="cls">.card</code>, et son contenu est placé dans un élément <code class="cls">.card-body</code>.</p>
+    <div class="exemple" data-titre="carte de base">
+      <div class="demo">
+        <div class="card">
+          <div class="card-body">Carte de base</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>En-tête et pied de carte</h2>
+    <p><code class="cls">.card-header</code> ajoute un en-tête et <code class="cls">.card-footer</code> un pied de page à la carte.</p>
+    <div class="exemple" data-titre="en-tête, corps, pied">
+      <div class="demo">
+        <div class="card">
+          <div class="card-header">En-tête</div>
+          <div class="card-body">Contenu</div>
+          <div class="card-footer">Pied de page</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Cartes colorées</h3>
+    <p>Pour ajouter une couleur d'arrière-plan, on utilise les classes contextuelles <code class="cls">.bg-primary</code>, <code class="cls">.bg-success</code>, <code class="cls">.bg-info</code>, <code class="cls">.bg-warning</code>, <code class="cls">.bg-danger</code>, <code class="cls">.bg-secondary</code>, <code class="cls">.bg-dark</code>, <code class="cls">.bg-light</code> — avec <code class="cls">.text-white</code> si le fond est foncé.
+      Pour une simple bordure colorée : <code class="cls">.border-*</code>.</p>
+    <div class="exemple" data-titre="cartes colorées">
+      <div class="demo">
+        <div class="card bg-primary text-white mb-2"><div class="card-body">Carte primaire</div></div>
+        <div class="card bg-success text-white mb-2"><div class="card-body">Carte succès</div></div>
+        <div class="card bg-warning mb-2"><div class="card-body">Carte avertissement</div></div>
+        <div class="card border-danger text-danger"><div class="card-body">Carte avec bordure rouge</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Titres, texte et liens des cartes</h2>
+    <ul>
+      <li><code class="cls">.card-title</code> : sur n'importe quel élément de titre (<code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code>…) ;</li>
+      <li><code class="cls">.card-subtitle</code> : sous-titre (souvent avec <code>text-muted</code>) ;</li>
+      <li><code class="cls">.card-text</code> : supprime la marge inférieure d'un <code>&lt;p&gt;</code> s'il s'agit du dernier enfant de <code>.card-body</code> ;</li>
+      <li><code class="cls">.card-link</code> : met en forme les liens et les espace entre eux.</li>
+    </ul>
+    <div class="exemple" data-titre="titre, texte et liens">
+      <div class="demo">
+        <div class="card" style="width:22rem">
+          <div class="card-body">
+            <h4 class="card-title">Titre de la carte</h4>
+            <h6 class="card-subtitle mb-2 text-muted">Sous-titre</h6>
+            <p class="card-text">Quelques exemples de texte. Quelques exemples de texte.</p>
+            <a href="#" class="card-link">Lien carte</a>
+            <a href="#" class="card-link">Autre lien</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Images des cartes</h2>
+    <p>On ajoute <code class="cls">.card-img-top</code> ou <code class="cls">.card-img-bottom</code> à une balise <code>&lt;img&gt;</code> pour placer l'image <strong>en haut</strong> ou <strong>en bas</strong> de la carte. L'image prend automatiquement toute la largeur de la carte.</p>
+    <div class="exemple" data-titre="carte profil avec image en haut">
+      <div class="demo">
+        <div class="card" style="width:18rem">
+          <img class="card-img-top" src="img/avatar.svg" alt="Avatar">
+          <div class="card-body">
+            <h4 class="card-title">Sami LAMRINI</h4>
+            <p class="card-text">Quelques exemples de texte.</p>
+            <a href="#" class="btn btn-primary">Voir profil</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Superposition des images des cartes</h2>
+    <p>Il est possible de transformer une image en <strong>arrière-plan</strong> de la carte : on utilise <code class="cls">.card-img</code> sur l'image et on place le contenu dans un élément <code class="cls">.card-img-overlay</code> pour écrire <strong>par-dessus</strong> l'image.</p>
+    <div class="exemple" data-titre="texte superposé à l'image">
+      <div class="demo">
+        <div class="card text-white" style="width:24rem">
+          <img class="card-img" src="img/paysage.svg" alt="Paysage">
+          <div class="card-img-overlay">
+            <h4 class="card-title">Sami LAMRINI</h4>
+            <p class="card-text">Quelques exemples de texte.</p>
+            <a href="#" class="btn btn-light">Voir profil</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>Disposer plusieurs cartes : la grille</h2>
+    <p>Pour aligner des cartes côte à côte de façon responsive, on les place dans la <strong>grille</strong> : <code class="cls">.row</code> + <code class="cls">.row-cols-*</code> (nombre de colonnes) + <code class="cls">.g-*</code> (espacement). La classe <code class="cls">.h-100</code> donne la même hauteur à toutes les cartes.</p>
+    <div class="exemple" data-titre="3 cartes par ligne sur écran moyen, 1 sur mobile">
+      <div class="demo">
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100"><div class="card-body"><h5 class="card-title">Carte 1</h5><p class="card-text">Court.</p></div></div>
+          </div>
+          <div class="col">
+            <div class="card h-100"><div class="card-body"><h5 class="card-title">Carte 2</h5><p class="card-text">Un texte un peu plus long pour voir que les hauteurs restent égales.</p></div></div>
+          </div>
+          <div class="col">
+            <div class="card h-100"><div class="card-body"><h5 class="card-title">Carte 3</h5><p class="card-text">Moyen.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXERCICES ===================== -->
+  <section class="exercices" id="exercices">
+    <h2>✍️ Exercices – Partie 5 <span class="duree">30 min</span></h2>
+    <p>Ouvrez le fichier <code>exercices/partie5-cartes.html</code>. Les images sont dans le dossier <code>img/</code> (<code>avatar.svg</code>, <code>paysage.svg</code>, <code>produit.svg</code>).</p>
+
+    <div class="exo">
+      <h3>Exercice 5.1 – Carte formateur <span class="duree">7 min</span></h3>
+      <p>Créez une carte de largeur <code>18rem</code> avec : l'image <code>img/avatar.svg</code> en haut, le titre <em>« Amina BENALI »</em>, le sous-titre gris <em>« Formatrice Développement Web »</em>, un court texte de présentation, et un bouton <em>« Contacter »</em> (<code>btn-success</code>).</p>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 5.2 – Tableau des offres <span class="duree">12 min</span></h3>
+      <p>Créez <strong>3 cartes côte à côte</strong> (1 par ligne sur mobile, 3 sur écran moyen), de même hauteur :</p>
+      <table class="table table-sm table-bordered">
+        <thead class="table-light"><tr><th>Carte</th><th>En-tête</th><th>Corps</th><th>Pied</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>« Découverte »</td><td>Titre « Gratuit », liste : 5 cours, Support par e-mail</td><td>Bouton « Choisir » (contour)</td></tr>
+          <tr><td>2</td><td>« Pro » <strong>en-tête bleu, texte blanc</strong>, badge « Populaire »</td><td>Titre « 199 DH / mois », liste : Tous les cours, Certificat, Support 24h/24</td><td>Bouton « Choisir » (plein, bleu)</td></tr>
+          <tr><td>3</td><td>« Entreprise »</td><td>Titre « Sur devis », liste : Formations sur site, Suivi personnalisé</td><td>Bouton « Nous contacter » (contour)</td></tr>
+        </tbody>
+      </table>
+      <p class="text-muted mb-0">La carte 2 doit avoir une bordure bleue (<code>border-primary</code>). Les textes des cartes sont centrés (<code>text-center</code>).</p>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 5.3 – Bannière avec superposition <span class="duree">5 min</span></h3>
+      <p>Créez une carte pleine largeur avec l'image <code>img/paysage.svg</code> en arrière-plan et, superposés en blanc : le titre <em>« Inscriptions ouvertes ! »</em>, un texte, et un bouton <em>« S'inscrire »</em> (<code>btn-warning</code>).</p>
+    </div>
+
+    <div class="exo">
+      <h3>Exercice 5.4 – Carte produit <span class="duree">6 min</span></h3>
+      <p>Créez une carte (largeur <code>18rem</code>) avec : un en-tête <em>« Nouveauté »</em>, un corps avec titre <em>« Kit Arduino »</em>, un prix en badge vert, un texte et deux <strong>liens de carte</strong> (<em>Détails</em>, <em>Ajouter au panier</em>), puis l'image <code>img/produit.svg</code> <strong>en bas</strong> de la carte, et enfin un pied de carte gris (<code>text-muted</code>) : <em>« Livraison en 48 h »</em>.</p>
+    </div>
+  </section>
+
+  <section class="lecon">
+    <h2>🎓 Récapitulatif du chapitre</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-sm">
+        <thead><tr><th>Composant</th><th>Classes essentielles</th></tr></thead>
+        <tbody>
+          <tr><td>Navbar</td><td><code>navbar navbar-expand-lg bg-dark navbar-dark</code>, <code>navbar-brand</code>, <code>navbar-nav</code>, <code>nav-item</code>, <code>nav-link</code>, <code>navbar-toggler</code>, <code>collapse navbar-collapse</code></td></tr>
+          <tr><td>Dropdown</td><td><code>dropdown</code> / <code>btn-group</code>, <code>dropdown-toggle</code> + <code>data-bs-toggle="dropdown"</code>, <code>dropdown-menu</code>, <code>dropdown-item</code>, <code>dropdown-divider</code>, <code>dropdown-header</code></td></tr>
+          <tr><td>Alertes</td><td><code>alert alert-*</code>, <code>alert-link</code>, <code>alert-dismissible fade show</code>, <code>btn-close</code> + <code>data-bs-dismiss="alert"</code></td></tr>
+          <tr><td>Pagination</td><td><code>pagination</code>, <code>page-item</code>, <code>page-link</code>, <code>active</code>, <code>disabled</code>, <code>pagination-lg/sm</code></td></tr>
+          <tr><td>Fil d'Ariane</td><td><code>breadcrumb</code>, <code>breadcrumb-item</code>, <code>active</code></td></tr>
+          <tr><td>Badges</td><td><code>badge bg-*</code>, <code>rounded-pill</code></td></tr>
+          <tr><td>Progression</td><td><code>progress</code>, <code>progress-bar</code>, <code>bg-*</code>, <code>progress-bar-striped</code>, <code>progress-bar-animated</code>, <code>progress-stacked</code></td></tr>
+          <tr><td>Cartes</td><td><code>card</code>, <code>card-header</code>, <code>card-body</code>, <code>card-footer</code>, <code>card-title</code>, <code>card-text</code>, <code>card-link</code>, <code>card-img-top/bottom</code>, <code>card-img-overlay</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="nav-cours d-flex justify-content-between">
+    <a class="btn btn-outline-secondary" href="04-barres-progression.html">← Leçon 4</a>
+    <a class="btn btn-success" href="index.html">Retour au sommaire</a>
+  </nav>
+</main>
+
+<footer class="cours-footer text-center">Cours Bootstrap 5 – Composants · Chapitre 3</footer>
+<script src="bootstrap.bundle.min.js"></script>
+<script src="assets/cours.js"></script>
+</body>
+</html>

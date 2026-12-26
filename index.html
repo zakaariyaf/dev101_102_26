@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cours Bootstrap 5 – Les composants</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="assets/cours.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="cours-header">
+  <div class="container">
+    <div class="chapitre">Partie 4 – Chapitre 3</div>
+    <h1>Utiliser les composants Bootstrap 5</h1>
+    <p class="lead mb-0">Cours, exemples commentés et exercices pratiques (≈ 2 heures).</p>
+  </div>
+</header>
+
+<main class="container my-4">
+
+  <div class="objectifs mb-4">
+    <h2>Ce que vous allez apprendre dans ce chapitre</h2>
+    <ul class="mb-0">
+      <li>Créer des barres de navigation et des menus déroulants</li>
+      <li>Mettre en place la pagination, le fil d'Ariane, les badges et les alertes</li>
+      <li>Réaliser des barres de progression et des cartes</li>
+    </ul>
+  </div>
+
+  <section class="lecon">
+    <h2>Avant de commencer : intégrer Bootstrap 5</h2>
+    <p>Bootstrap est un <strong>framework CSS</strong> : il fournit des classes prêtes à l'emploi pour mettre en forme une page sans écrire (presque) de CSS. Certains composants (menus déroulants, menu « burger », fermeture d'alertes…) ont aussi besoin du <strong>JavaScript</strong> de Bootstrap.</p>
+    <p>Voici le modèle de page à utiliser pour <strong>tous les exercices</strong> :</p>
+    <div class="exemple">
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Ma page Bootstrap&lt;/title&gt;
+  <span class="c">&lt;!-- 1. Le CSS de Bootstrap (dans le head) --&gt;</span>
+  &lt;link href="bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  <span class="c">&lt;!-- Votre contenu ici --&gt;</span>
+
+  <span class="c">&lt;!-- 2. Le JavaScript de Bootstrap (juste avant &lt;/body&gt;) --&gt;</span>
+  &lt;script src="bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+    <div class="attention">
+      <strong>Attention aux versions !</strong> Certains supports montrent encore la syntaxe de Bootstrap 3/4
+      (<code>btn-default</code>, <code>caret</code>, <code>data-toggle</code>, <code>sr-only</code>, <code>badge-primary</code>…).
+      En <strong>Bootstrap 5</strong>, on écrit : <code>btn-secondary</code>, <code>data-bs-toggle</code>,
+      <code>visually-hidden</code>, <code>bg-primary</code>. Ce cours utilise uniquement la syntaxe Bootstrap 5.
+    </div>
+    <div class="astuce">Une connexion Internet est nécessaire : Bootstrap est chargé depuis un CDN.</div>
+  </section>
+
+  <section class="lecon">
+    <h2>Sommaire et planning des exercices</h2>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle recap">
+        <thead class="table-success">
+          <tr><th>#</th><th>Leçon</th><th>Notions</th><th>Fichier d'exercice</th><th>Durée exos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><a href="01-barres-navigation.html">Barres de navigation</a></td><td>navbar, couleurs, vertical, centré, responsive (burger)</td><td><code>exercices/partie1-navbar.html</code></td><td>25 min</td></tr>
+          <tr><td>2</td><td><a href="02-menus-deroulants.html">Menus déroulants</a></td><td>dropdown, bouton divisé, en-têtes, séparateurs, directions</td><td><code>exercices/partie2-dropdown.html</code></td><td>20 min</td></tr>
+          <tr><td>3</td><td><a href="03-pagination-badges-alertes.html">Pagination, badges et alertes</a></td><td>alertes, pagination, fil d'Ariane, badges</td><td><code>exercices/partie3-pagination-badges-alertes.html</code></td><td>30 min</td></tr>
+          <tr><td>4</td><td><a href="04-barres-progression.html">Barres de progression</a></td><td>progress, hauteur, étiquette, couleurs, rayures, animation</td><td><code>exercices/partie4-progression.html</code></td><td>15 min</td></tr>
+          <tr><td>5</td><td><a href="05-cartes.html">Cartes (cards)</a></td><td>card, header/footer, titres, images, overlay, grilles</td><td><code>exercices/partie5-cartes.html</code></td><td>30 min</td></tr>
+        </tbody>
+        <tfoot><tr class="fw-bold"><td colspan="4" class="text-end">Total</td><td>≈ 2 h</td></tr></tfoot>
+      </table>
+    </div>
+    <h3>Méthode de travail</h3>
+    <ol>
+      <li>Lisez la leçon et observez chaque exemple : le <strong>résultat</strong> est affiché, puis le <strong>code</strong> en dessous.</li>
+      <li>Ouvrez le fichier d'exercice correspondant dans le dossier <code>exercices/</code> avec votre éditeur (VS Code…).</li>
+      <li>Complétez les zones marquées <code>TODO</code>, puis ouvrez le fichier dans le navigateur pour vérifier.</li>
+      <li>Comparez avec la correction (fichier <code>Solutions_Bootstrap.zip</code>) <strong>seulement après</strong> avoir essayé.</li>
+    </ol>
+    <a class="btn btn-success" href="01-barres-navigation.html">Commencer la leçon 1 →</a>
+  </section>
+</main>
+
+<footer class="cours-footer text-center">Cours Bootstrap 5 – Composants · Chapitre 3</footer>
+<script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>
