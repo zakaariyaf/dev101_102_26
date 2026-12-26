@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercices Partie 3 – Pagination, badges et alertes</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container my-4">
+
+  <!-- Exercice 3.1 (4 min) – Fil d'Ariane : Accueil / Formations / Développement Web (page actuelle) -->
+  <!-- TODO -->
+
+
+  <!-- Exercice 3.2 (8 min) – Alertes
+       1) verte, refermable avec fondu : « Bravo ! Votre inscription a bien été enregistrée. »
+       2) jaune : « Attention ! Les inscriptions ferment le 30 juin. » + lien d'alerte « Voir le calendrier »
+       3) rouge : « Erreur ! Le paiement a échoué. » -->
+  <!-- TODO -->
+
+
+  <div class="d-flex justify-content-between align-items-center my-3">
+    <!-- Exercice 3.3 (1) – badge vert « 2026 » dans le titre -->
+    <h2>Nos formations</h2>
+
+    <!-- Exercice 3.3 (3) – badge compteur blanc « 3 » dans le bouton -->
+    <button type="button" class="btn btn-primary">Panier</button>
+  </div>
+
+  <!-- Exercice 3.3 (2) – badges pilule dans la colonne Niveau :
+       Débutant = vert, Intermédiaire = jaune (texte foncé), Avancé = rouge -->
+  <table class="table table-hover">
+    <thead class="table-dark">
+      <tr><th>Formation</th><th>Durée</th><th>Niveau</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HTML &amp; CSS</td><td>40 h</td><td>Débutant</td></tr>
+      <tr><td>Bootstrap 5</td><td>20 h</td><td>Débutant</td></tr>
+      <tr><td>JavaScript</td><td>60 h</td><td>Intermédiaire</td></tr>
+      <tr><td>React</td><td>50 h</td><td>Avancé</td></tr>
+      <tr><td>Node.js</td><td>45 h</td><td>Avancé</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Exercice 3.4 (10 min) – Paginations
+       1) centrée : Précédent, 1, 2, 3 (active), 4, 5, Suivant
+       2) petite, alignée à droite : « (désactivé), 1 (active), 2, 3, »
+       3) bonus : grande, 3 pages -->
+  <!-- TODO -->
+
+</div>
+
+<script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Style commun des pages du cours */
+:root {
+  --c-accent: #198754;
+  --c-orange: #fd7e14;
+  --c-code-bg: #1e1e2e;
+  --c-code-fg: #e6e6f0;
+}
+body { background: #f6f7fb; }
+.cours-header {
+  background: linear-gradient(135deg, #146c43, #198754 60%, #20c997);
+  color: #fff;
+  padding: 2.5rem 0 2rem;
+}
+.cours-header .chapitre { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .85; }
+.cours-header h1 { font-weight: 700; }
+.objectifs { background: #fff; border-left: 5px solid var(--c-orange); border-radius: .5rem; padding: 1rem 1.25rem; }
+.objectifs h2 { font-size: 1rem; color: var(--c-orange); text-transform: uppercase; letter-spacing: .05em; }
+section.lecon { background: #fff; border-radius: .75rem; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+section.lecon > h2 { color: var(--c-accent); font-size: 1.4rem; border-bottom: 2px solid #e9ecef; padding-bottom: .5rem; margin-bottom: 1rem; }
+section.lecon h3 { font-size: 1.1rem; margin-top: 1.25rem; color: #343a40; }
+code.cls { color: #b02a37; background: #f8e9eb; padding: .05rem .3rem; border-radius: .25rem; }
+
+/* Exemples : rendu + code généré automatiquement */
+.exemple { border: 1px solid #dee2e6; border-radius: .5rem; overflow: hidden; margin: 1rem 0 1.5rem; }
+.exemple .exemple-titre { background: #f1f3f5; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: .4rem .9rem; color: #495057; }
+.exemple .demo { padding: 1.25rem; background: #fff; }
+.exemple pre { margin: 0; background: var(--c-code-bg); color: var(--c-code-fg); padding: 1rem 1.1rem; font-size: .82rem; max-height: 420px; overflow: auto; }
+.exemple pre .t { color: #89b4fa; }
+.exemple pre .a { color: #f9a66c; }
+.exemple pre .v { color: #a6e3a1; }
+.exemple pre .c { color: #7f849c; font-style: italic; }
+
+.astuce, .attention { border-radius: .5rem; padding: .8rem 1rem; margin: 1rem 0; font-size: .95rem; }
+.astuce { background: #e7f5ee; border-left: 4px solid var(--c-accent); }
+.attention { background: #fff4e5; border-left: 4px solid var(--c-orange); }
+
+/* Exercices */
+section.exercices { background: #fff; border: 2px dashed var(--c-orange); border-radius: .75rem; padding: 1.5rem; margin-bottom: 2rem; }
+section.exercices > h2 { color: var(--c-orange); font-size: 1.4rem; }
+.exo { border-left: 4px solid var(--c-orange); padding: .25rem 0 .25rem 1rem; margin: 1.25rem 0; }
+.exo h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+.duree { font-size: .75rem; background: var(--c-orange); color: #fff; border-radius: 1rem; padding: .15rem .6rem; vertical-align: middle; margin-left: .4rem; }
+.exo ol li, .exo ul li { margin-bottom: .25rem; }
+
+.nav-cours .page-link { min-width: 2.5rem; text-align: center; }
+table.recap td:first-child { white-space: nowrap; }
+footer.cours-footer { color: #6c757d; font-size: .85rem; padding: 2rem 0; }
